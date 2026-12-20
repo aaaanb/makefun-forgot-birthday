@@ -18,6 +18,17 @@ def validate(line: str) -> None:
         raise ValueError("the entry must be a single line")
 
 
+def check_premise(line: str) -> None:
+    # The excuse must deny forgetting, reframe the delay as a gift,
+    # and land the aging punchline as the final beat.
+    lowered = line.lower()
+    for cue in ("didn't forget", "birthday", "gift of suspense"):
+        if cue not in lowered:
+            raise ValueError(f"the birthday excuse lost its cue: {cue}")
+    if not lowered.endswith("aged better than we have."):
+        raise ValueError("the aging punchline must close the line")
+
+
 def output_folder() -> Path:
     configured = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if configured:
@@ -30,6 +41,7 @@ def output_folder() -> Path:
 
 def main() -> None:
     validate(LINE)
+    check_premise(LINE)
     folder = output_folder()
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / "entry.txt"
